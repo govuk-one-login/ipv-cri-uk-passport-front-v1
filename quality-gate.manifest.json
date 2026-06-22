@@ -1,60 +1,56 @@
 {
-  "$schema": "https://raw.githubusercontent.com/govuk-one-login/quality-gates/refs/tags/v0.1.0/schemas/schema.json",
+  "$schema": "https://raw.githubusercontent.com/govuk-one-login/quality-gates/refs/tags/v0.11.0/schemas/schema.json",
   "services": [
     {
-      "quality-gates": [
+      "serviceTag": "ipv-cri-passport",
+      "promotionType": "securePipelines",
+      "checks": [
         {
-          "check-types": ["code style and linting", "secret scanning"],
-          "config": {
-            "file": ".github/workflows/pr-check.yml",
-            "name": "Run pre-commit",
-            "path": "jobs.pre-commit"
-          },
+          "checkTypes": ["code style and linting", "secret scanning"],
           "phase": "pre-merge",
-          "provider": "GitHub"
+          "provider": "GitHub",
+          "config": {
+            "file": ".github/workflows/pre-merge-checks.yml",
+            "path": "$.jobs.pre-commit"
+          }
         },
         {
-          "check-types": ["unit", "unit test coverage"],
-          "config": {
-            "file": ".github/workflows/pr-check.yml",
-            "name": "Run tests",
-            "path": "jobs.tests"
-          },
+          "checkTypes": [
+            "accessibility",
+            "code quality",
+            "code style and linting",
+            "integration",
+            "regression",
+            "unit",
+            "unit test coverage",
+            "vulnerability detection"
+          ],
           "phase": "pre-merge",
-          "provider": "GitHub"
+          "provider": "GitHub",
+          "config": {
+            "file": ".github/workflows/pre-merge-checks.yml",
+            "path": "$.jobs.run-premerge-checks"
+          }
         },
         {
-          "check-types": ["accessibility", "integration", "regression"],
-          "config": {
-            "file": ".github/workflows/pr-check.yml",
-            "name": "Run browser tests",
-            "path": "jobs.browser-tests"
-          },
+          "checkTypes": ["code quality", "vulnerability detection"],
           "phase": "pre-merge",
-          "provider": "GitHub"
+          "provider": "GitHub",
+          "config": {
+            "file": ".github/workflows/codeql.yml",
+            "path": "$.jobs.analyze"
+          }
         },
         {
-          "check-types": ["code quality", "vulnerability detection"],
-          "config": {
-            "file": ".github/workflows/scan-repo.yml",
-            "name": "Sonar scan",
-            "path": "jobs.sonar"
-          },
+          "checkTypes": ["code style and linting"],
           "phase": "pre-merge",
-          "provider": "GitHub"
-        },
-        {
-          "check-types": ["code quality", "vulnerability detection"],
+          "provider": "GitHub",
           "config": {
-            "file": ".github/workflows/scan-repo.yml",
-            "name": "CodeQL scan",
-            "path": "jobs.codeql"
-          },
-          "phase": "pre-merge",
-          "provider": "GitHub"
+            "file": ".github/workflows/i18n.yml",
+            "path": "$.jobs.check-i18n"
+          }
         }
-      ],
-      "service-tag": "ipv-cri-passport"
+      ]
     }
   ]
 }
