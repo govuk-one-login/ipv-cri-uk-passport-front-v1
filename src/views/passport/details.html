@@ -149,7 +149,13 @@ html: translate("passport.passportTryAnotherWay")
                 }) }}
         {% endif %}
 
-        {{ hmpoSubmit(ctx, {id: 'submitButton'}) }}
+        {{ hmpoSubmit(ctx, {
+          id: 'submitButton',
+          attributes: {
+            "data-nav": true,
+            "data-link": "/validate"
+          }
+          }) }}
 
         {% endcall %}
 
