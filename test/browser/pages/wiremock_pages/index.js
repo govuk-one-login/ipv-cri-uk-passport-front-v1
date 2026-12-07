@@ -1,6 +1,4 @@
-module.exports = {
-  UniversalSteps: require("./universal-steps.js"),
-  PassportPage: require("./details.js").PassportPage,
-  RelyingPartyPage: require("./relying-party.js"),
-  ErrorPage: require("./error.js")
-};
+export { UniversalSteps } from "./universal-steps.js";
+export { PassportPage } from "./details.js";
+export { RelyingPartyPage } from "./relying-party.js";
+export { ErrorPage } from "./error.js";

@@ -1,13 +1,13 @@
-const { Given, When, Then, And } = require("@cucumber/cucumber");
-const { expect } = require("@playwright/test");
-const {
+import { Given, When, Then } from "@cucumber/cucumber";
+import { expect } from "@playwright/test";
+import {
   IpvCoreStubCredentialIssuerPage,
   IpvCoreStubUserSearchPage,
   IpvCoreStubUserEditPage,
   PassportDetailsPage,
-  IpvCoreStubVerfiyVcPage
-} = require("../../pages/stub_pages");
-const ConfigurationReader = require("../../support/configuration-reader");
+  IpvCoreStubVerifyVcPage
+} from "../../pages/stub_pages/index.js";
+import { ConfigurationReader } from "../../support/configuration-reader.js";
 
 Given("I navigate to the IPV Core Stub", async function () {
   await this.context.clearCookies();
@@ -124,7 +124,7 @@ Then(
 Then(
   /^User is navigated to the Verifiable Credential Issuers Page$/,
   async function () {
-    this.ipvCoreStubVerifyVcPage = new IpvCoreStubVerfiyVcPage(this.page);
+    this.ipvCoreStubVerifyVcPage = new IpvCoreStubVerifyVcPage(this.page);
     const expectedSubstring = "callback";
 
     await this.ipvCoreStubVerifyVcPage.verifyCurrentUrlContains(
@@ -142,7 +142,7 @@ Then(
     expectedValidityScore,
     expectedCi
   ) {
-    this.ipvCoreStubVerifyVcPage = new IpvCoreStubVerfiyVcPage(this.page);
+    this.ipvCoreStubVerifyVcPage = new IpvCoreStubVerifyVcPage(this.page);
     await this.ipvCoreStubVerifyVcPage.validateJsonResponseFromPassportCri(
       expectedGivenName,
       expectedFamilyName,

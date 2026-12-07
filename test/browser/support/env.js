@@ -1,6 +1,4 @@
-const { setWorldConstructor } = require("@cucumber/cucumber");
-
-require("@playwright/test");
+import { setWorldConstructor } from "@cucumber/cucumber";
 
 const users = {
   "Authenticatable Anita": {},

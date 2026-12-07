@@ -1,7 +1,7 @@
-const { expect } = require("@playwright/test");
-const TestDataCreator = require("../../util/TestDataCreator");
+import { expect } from "@playwright/test";
+import { getPassportTestUserFromMap } from "../../util/TestDataCreator.js";
 
-module.exports = class PassportDetailsPage {
+export class PassportDetailsPage {
   constructor(page) {
     this.page = page;
     this.checkYourDetailsContinueButton = page.locator(
@@ -22,7 +22,7 @@ module.exports = class PassportDetailsPage {
   }
 
   async userEntersData(passportSubject) {
-    const subject = TestDataCreator.getPassportTestUserFromMap(passportSubject);
+    const subject = getPassportTestUserFromMap(passportSubject);
     await this.passportNumber.fill(subject.getPassportNumber());
     await this.birthDay.fill(subject.getBirthDay());
     await this.birthMonth.fill(subject.getBirthMonth());
@@ -51,4 +51,4 @@ module.exports = class PassportDetailsPage {
       this.page.waitForNavigation({ timeout: 40000 })
     ]);
   }
-};
+}

@@ -1,6 +1,6 @@
-const PassportSubject = require("../model/PassportSubject.js");
+import PassportSubject from "../model/PassportSubject.js";
 
-exports.getPassportTestUserFromMap = function (passportSubjectScenario) {
+export function getPassportTestUserFromMap(passportSubjectScenario) {
   let primaryPassport = new PassportSubject();
   let incorrectPassport = new PassportSubject();
 
@@ -43,4 +43,4 @@ exports.getPassportTestUserFromMap = function (passportSubjectScenario) {
   ) {
     return incorrectPassport;
   }
-};
+}

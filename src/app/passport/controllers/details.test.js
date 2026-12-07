@@ -1,8 +1,8 @@
-const BaseController = require("hmpo-form-wizard").Controller;
-const DetailsController = require("./details");
+import Controller from "hmpo-form-wizard/lib/controller/index.js";
+import { PassportDetailsController } from "./details.js";
 
 describe("details controller", () => {
-  const details = new DetailsController({ route: "/test" });
+  const details = new PassportDetailsController({ route: "/test" });
 
   let req;
   let res;
@@ -18,8 +18,8 @@ describe("details controller", () => {
   });
   afterEach(() => sandbox.restore());
 
-  it("should be an instance of BaseController", () => {
-    expect(details).to.be.an.instanceOf(BaseController);
+  it("should be an instance of wizard Controller", () => {
+    expect(details).to.be.an.instanceOf(Controller);
   });
 
   it("should clear showRetryMessage in session", async () => {

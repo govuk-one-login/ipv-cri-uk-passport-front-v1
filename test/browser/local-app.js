@@ -1,9 +1,9 @@
-const { BeforeAll, AfterAll } = require("@cucumber/cucumber");
-const { spawn } = require("node:child_process");
-const net = require("node:net");
-const path = require("node:path");
+import { BeforeAll, AfterAll } from "@cucumber/cucumber";
+import { spawn } from "node:child_process";
+import net from "node:net";
+import path from "node:path";
 
-const repoRoot = path.resolve(__dirname, "..", "..");
+const repoRoot = path.resolve(import.meta.dirname, "..", "..");
 const MOCK_PORT = 8050;
 const APP_PORT = 5050;
 const STARTUP_TIMEOUT_MS = 60_000;

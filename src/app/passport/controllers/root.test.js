@@ -1,5 +1,5 @@
-const RootController = require("./root");
-const { Controller: BaseController } = require("hmpo-form-wizard");
+import { RootController } from "./root.js";
+import Controller from "hmpo-form-wizard/lib/controller/index.js";
 
 describe("root controller", () => {
   const root = new RootController({ route: "/test" });
@@ -48,8 +48,8 @@ describe("root controller", () => {
   });
   afterEach(() => sandbox.restore());
 
-  it("should be an instance of BaseController", () => {
-    expect(root).to.be.an.instanceof(BaseController);
+  it("should be an instance of wizard Controller", () => {
+    expect(root).to.be.an.instanceOf(Controller);
   });
 
   it("should retrieve shared_claims from session and store it in the journeyModel", async () => {

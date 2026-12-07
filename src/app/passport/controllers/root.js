@@ -1,6 +1,6 @@
-const { Controller: BaseController } = require("hmpo-form-wizard");
+import Controller from "hmpo-form-wizard/lib/controller/index.js";
 
-class RootController extends BaseController {
+export class RootController extends Controller {
   async saveValues(req, res, next) {
     const sharedClaims = req.session?.shared_claims;
 
@@ -17,5 +17,3 @@ class RootController extends BaseController {
     super.saveValues(req, res, next);
   }
 }
-
-module.exports = RootController;

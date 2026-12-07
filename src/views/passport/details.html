@@ -18,6 +18,7 @@
 {% from "hmpo-text/macro.njk" import hmpoText %}
 {% from "hmpo-form/macro.njk" import hmpoForm %}
 {% from "hmpo-date/macro.njk" import hmpoDate %}
+{% from "hmpo-submit/macro.njk" import hmpoSubmit %}
 
 {% block mainContent %}
 {% if values.showRetryMessage and not(ctx("errors") | length) %}

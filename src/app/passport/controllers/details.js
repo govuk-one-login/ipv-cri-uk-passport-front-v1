@@ -1,11 +1,13 @@
-const BaseController = require("hmpo-form-wizard").Controller;
-const DateControllerMixin = require("hmpo-components").mixins.Date;
+import LOGGER from "../../../utils/logger.js";
+import Controller from "hmpo-form-wizard/lib/controller/index.js";
 
-const DateController = DateControllerMixin(BaseController);
+import hmpoComponents from "hmpo-components";
+const { mixins } = hmpoComponents;
 
-const LOGGER = require("../../../utils/logger");
+const DateControllerMixin = mixins.Date;
+const DateController = DateControllerMixin(Controller);
 
-class PassportDetailsController extends DateController {
+export class PassportDetailsController extends DateController {
   _padYear(value, offset) {
     LOGGER.info(`offset value of ${offset} ignored as no padding is applied`);
     return value;
@@ -17,4 +19,3 @@ class PassportDetailsController extends DateController {
     });
   }
 }
-module.exports = PassportDetailsController;

@@ -15,7 +15,6 @@ const compat = new FlatCompat({
 export default [
   {
     ignores: [
-      "src/app.test.js",
       "src/app-setup.test.js",
       "**/dist",
       "**/*.cjs",
@@ -25,7 +24,7 @@ export default [
   },
   {
     languageOptions: {
-      ecmaVersion: 2022,
+      ecmaVersion: 2025,
       sourceType: "module",
       globals: {
         ...globals.node,

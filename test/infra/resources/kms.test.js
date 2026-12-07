@@ -1,9 +1,9 @@
-const {
+import { expect } from "chai";
+import {
   validateInRawYaml,
   getResourcesByType,
   findInRawYaml
-} = require("../helpers/helpers");
-const { expect } = require("chai");
+} from "../helpers/helpers.js";
 
 describe("@QualityGateStackTest", () => {
   describe("AWS::KMS::Key Resources", () => {
