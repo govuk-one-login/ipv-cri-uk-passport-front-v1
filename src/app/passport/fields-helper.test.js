@@ -9,7 +9,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "firstName", "middleNames")).to.be.false;
+    expect(validator(1, 30, "firstName", "middleNames")).to.equal(false);
   });
 
   it("should be true when first and middle name combined less than 30 characters", () => {
@@ -20,7 +20,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "firstName", "middleNames")).to.be.true;
+    expect(validator(1, 30, "firstName", "middleNames")).to.equal(true);
   });
 
   it("should be false when firstname is only entered and is over 30 characters", () => {
@@ -30,7 +30,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "firstName", "middleNames")).to.be.false;
+    expect(validator(1, 30, "firstName", "middleNames")).to.equal(false);
   });
 
   it("should be true when firstName is null but middleNames is valid", () => {
@@ -41,7 +41,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "firstName", "middleNames")).to.be.true;
+    expect(validator(1, 30, "firstName", "middleNames")).to.equal(true);
   });
 
   it("should be true when middleNames is null but firstName is valid", () => {
@@ -52,7 +52,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "firstName", "middleNames")).to.be.true;
+    expect(validator(1, 30, "firstName", "middleNames")).to.equal(true);
   });
 
   it("should be false when combined name is 0 characters", () => {
@@ -63,7 +63,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "firstName", "middleNames")).to.be.false;
+    expect(validator(1, 30, "firstName", "middleNames")).to.equal(false);
   });
 
   it("should be true when first and middle name combined is 28 characters", () => {
@@ -74,7 +74,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "firstName", "middleNames")).to.be.true;
+    expect(validator(1, 30, "firstName", "middleNames")).to.equal(true);
   });
 
   it("should be true when first and middle name plus extra character combined is 29 characters", () => {
@@ -85,7 +85,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "firstName", "middleNames")).to.be.true;
+    expect(validator(1, 30, "firstName", "middleNames")).to.equal(true);
   });
 
   it("should be false when first and middle name combined is 30 characters", () => {
@@ -96,7 +96,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "firstName", "middleNames")).to.be.false;
+    expect(validator(1, 30, "firstName", "middleNames")).to.equal(false);
   });
 
   it("should be true when first name is 30 characters and middle names is null", () => {
@@ -107,7 +107,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "firstName", "middleNames")).to.be.true;
+    expect(validator(1, 30, "firstName", "middleNames")).to.equal(true);
   });
 
   it("should be false when passportNumber is only entered and is under 9 digits", () => {
@@ -117,7 +117,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 9, "passportNumber")).to.be.false;
+    expect(validator(1, 9, "passportNumber")).to.equal(false);
   });
 
   it("should be false when passportNumber is only entered and is over 9 digits", () => {
@@ -127,7 +127,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 9, "passportNumber")).to.be.false;
+    expect(validator(1, 9, "passportNumber")).to.equal(false);
   });
 
   it("should be true when passportNumber is only entered and is exactly 9 digits", () => {
@@ -137,7 +137,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 9, "passportNumber")).to.be.true;
+    expect(validator(1, 9, "passportNumber")).to.equal(true);
   });
 
   it("should be false when passportNumber undefined", () => {
@@ -147,7 +147,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 9, "passportNumber")).to.be.false;
+    expect(validator(1, 9, "passportNumber")).to.equal(false);
   });
 
   it("should be false when surname is only entered and is over 30 characters", () => {
@@ -157,7 +157,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "surname")).to.be.false;
+    expect(validator(1, 30, "surname")).to.equal(false);
   });
 
   it("should be true when surname is only entered and is under 30 characters", () => {
@@ -167,7 +167,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "surname")).to.be.true;
+    expect(validator(1, 30, "surname")).to.equal(true);
   });
 
   it("should be true when surname is only entered and is 30 characters", () => {
@@ -177,7 +177,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "surname")).to.be.true;
+    expect(validator(1, 30, "surname")).to.equal(true);
   });
 
   it("should be false when surname is undefined", () => {
@@ -187,7 +187,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
       }
     });
 
-    expect(validator(1, 30, "surname")).to.be.false;
+    expect(validator(1, 30, "surname")).to.equal(false);
   });
 });
 describe("expiryDate validation fields test", () => {
@@ -202,7 +202,7 @@ describe("expiryDate validation fields test", () => {
       }
     });
 
-    expect(validator(1, 18, "expiryDate")).to.be.true;
+    expect(validator(1, 18, "expiryDate")).to.equal(true);
   });
 
   it("should be true when expiryDate is 1 month in the future", () => {
@@ -216,7 +216,7 @@ describe("expiryDate validation fields test", () => {
       }
     });
 
-    expect(validator(1, 18, "expiryDate")).to.be.true;
+    expect(validator(1, 18, "expiryDate")).to.equal(true);
   });
 
   it("should be true when expiryDate is today", () => {
@@ -230,7 +230,7 @@ describe("expiryDate validation fields test", () => {
       }
     });
 
-    expect(validator(1, 18, "expiryDate")).to.be.true;
+    expect(validator(1, 18, "expiryDate")).to.equal(true);
   });
 
   it("should be true when expiryDate is 17 months in the past", () => {
@@ -244,7 +244,7 @@ describe("expiryDate validation fields test", () => {
       }
     });
 
-    expect(validator(1, 18, "expiryDate")).to.be.true;
+    expect(validator(1, 18, "expiryDate")).to.equal(true);
   });
 
   it("should be true when expiryDate is 18 months in the past", () => {
@@ -258,7 +258,7 @@ describe("expiryDate validation fields test", () => {
       }
     });
 
-    expect(validator(1, 18, "expiryDate")).to.be.true;
+    expect(validator(1, 18, "expiryDate")).to.equal(true);
   });
 
   it("should be false when expiryDate is 19 months in the past", () => {
@@ -272,7 +272,7 @@ describe("expiryDate validation fields test", () => {
       }
     });
 
-    expect(validator(1, 18, "expiryDate")).to.be.false;
+    expect(validator(1, 18, "expiryDate")).to.equal(false);
   });
 
   it("should be false when expiryDate is 20 months in the past", () => {
@@ -286,7 +286,7 @@ describe("expiryDate validation fields test", () => {
       }
     });
 
-    expect(validator(1, 18, "expiryDate")).to.be.false;
+    expect(validator(1, 18, "expiryDate")).to.equal(false);
   });
 
   it("should be false when expiryDate is 2 Years in the past", () => {
@@ -300,6 +300,6 @@ describe("expiryDate validation fields test", () => {
       }
     });
 
-    expect(validator(1, 18, "expiryDate")).to.be.false;
+    expect(validator(1, 18, "expiryDate")).to.equal(false);
   });
 });
