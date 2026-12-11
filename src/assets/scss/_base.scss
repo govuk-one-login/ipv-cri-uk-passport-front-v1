@@ -1,0 +1,4 @@
+// the frontend-ui html macro and views output unstyled paragraphs which hmpo-components previously styled
+main p {
+  @extend .govuk-body;
+}

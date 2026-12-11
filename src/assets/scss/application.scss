@@ -1,9 +1,9 @@
 $govuk-assets-path: "/public/";
 
 @import "../../../node_modules/govuk-frontend/dist/govuk";
-@import "../../../node_modules/hmpo-components/all";
 @import "../../../node_modules/@govuk-one-login/frontend-ui/build/all";
 @import "components/button-spinner";
+@import "base";
 
 .govuk-form-group--error-visual {
   border-left: $govuk-border-width-form-group-error solid $govuk-error-colour;

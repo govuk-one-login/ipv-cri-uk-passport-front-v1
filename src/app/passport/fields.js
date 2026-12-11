@@ -1,4 +1,4 @@
-import { fieldsHelper } from "./fieldsHelper.js";
+import { fieldsHelper } from "./fields-helper.js";
 
 const {
   firstNameMiddleNameLengthValidator,

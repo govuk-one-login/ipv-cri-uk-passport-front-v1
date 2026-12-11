@@ -43,4 +43,19 @@ describe("details controller", () => {
 
     expect(finalYear).to.equal("30");
   });
+
+  it("should pad the day and month but not the year when combining date parts", () => {
+    req.form = {
+      options: { fields: { dateOfBirth: {} } },
+      values: {
+        "dateOfBirth-day": "1",
+        "dateOfBirth-month": "2",
+        "dateOfBirth-year": "62"
+      }
+    };
+
+    details.processDateField(req, "dateOfBirth");
+
+    expect(req.form.values.dateOfBirth).to.equal("62-02-01");
+  });
 });
