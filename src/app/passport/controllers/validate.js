@@ -38,7 +38,7 @@ export class ValidateController extends Controller {
         method: "POST",
         jsonBody: attributes,
         headers,
-        timeoutMs: 30_000
+        timeoutMs: 30_000 // keep this shorter than the progress button timeout (see views/passport/details.html)
       });
       const body = await checkPassportResponse.json();
 
