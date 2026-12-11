@@ -1,4 +1,4 @@
-import { fieldsHelper } from "./fieldsHelper.js";
+import { fieldsHelper } from "./fields-helper.js";
 
 describe("firstName, middleNames, surname, passportNumber validation fields test", () => {
   it("should be false when first and middle name combined greater than 30 characters", () => {

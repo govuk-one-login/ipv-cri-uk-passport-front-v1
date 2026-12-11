@@ -1,8 +1,6 @@
-import LOGGER from "../../../utils/logger.js";
 import Controller from "hmpo-form-wizard/lib/controller/index.js";
-
-import hmpoComponents from "hmpo-components";
-const { mixins } = hmpoComponents;
+import { mixins } from "@govuk-one-login/frontend-ui";
+import LOGGER from "../../../utils/logger.js";
 
 const DateControllerMixin = mixins.Date;
 const DateController = DateControllerMixin(Controller);

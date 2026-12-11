@@ -105,44 +105,29 @@ Mappings:
 
   FeatureFlagMapping:
     dev:
-      pinoEnabled: "true"
       ga4Enabled: "true"
-      uaEnabled: "false"
       languageToggleDisabled: "false"
       deviceIntelligenceEnabled: "true"
-      may2025RebrandEnabled: "true"
       analyticsDataSensitive: "false"
     build:
-      pinoEnabled: "true"
       ga4Enabled: "true"
-      uaEnabled: "false"
       languageToggleDisabled: "false"
       deviceIntelligenceEnabled: "true"
-      may2025RebrandEnabled: "true"
       analyticsDataSensitive: "false"
     staging:
-      pinoEnabled: "true"
       ga4Enabled: "true"
-      uaEnabled: "false"
       languageToggleDisabled: "false"
       deviceIntelligenceEnabled: "true"
-      may2025RebrandEnabled: "true"
       analyticsDataSensitive: "false"
     integration:
-      pinoEnabled: "true"
       ga4Enabled: "true"
-      uaEnabled: "false"
       languageToggleDisabled: "false"
       deviceIntelligenceEnabled: "true"
-      may2025RebrandEnabled: "true"
       analyticsDataSensitive: "false"
     production:
-      pinoEnabled: "true"
       ga4Enabled: "true"
-      uaEnabled: "false"
       languageToggleDisabled: "false"
       deviceIntelligenceEnabled: "true"
-      may2025RebrandEnabled: "true"
       analyticsDataSensitive: "false"
 
   # see https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html
@@ -472,8 +457,6 @@ Resources:
           Image: CONTAINER-IMAGE-PLACEHOLDER
           Name: app
           Environment:
-            - Name: USE_PINO_LOGGER
-              Value: !FindInMap [ FeatureFlagMapping, !Ref "Environment", pinoEnabled ]
             - Name: API_BASE_URL
               Value: !Sub
                 - "https://${ApiGatewayId}.execute-api.eu-west-2.amazonaws.com/${Environment}"
@@ -484,8 +467,6 @@ Resources:
               Value: !Sub
                 - "cri-passport-front-sessions-${Environment}"
                 - Environment: !Ref Environment
-            - Name: UNIVERSAL_ANALYTICS_GTM_CONTAINER_ID
-              Value: !If [IsProduction, "GTM-TT5HDKV", "GTM-TK92W68"]
             - Name: GOOGLE_ANALYTICS_4_GTM_CONTAINER_ID
               Value: !If [ IsProduction, "GTM-K4PBJH3", "GTM-KD86CMZ" ]
             - Name: ANALYTICS_DATA_SENSITIVE
@@ -497,8 +478,6 @@ Resources:
                 ]
             - Name: GA4_ENABLED
               Value: !FindInMap [ FeatureFlagMapping, !Ref "Environment", ga4Enabled ]
-            - Name: UA_ENABLED
-              Value: !FindInMap [ FeatureFlagMapping, !Ref "Environment", uaEnabled ]
             - Name: LANGUAGE_TOGGLE_DISABLED
               Value: !FindInMap [ FeatureFlagMapping, !Ref "Environment", languageToggleDisabled ]
             - Name: FRONTEND_DOMAIN
@@ -518,13 +497,6 @@ Resources:
                   FeatureFlagMapping,
                   !Ref "Environment",
                   deviceIntelligenceEnabled
-                ]
-            - Name: MAY_2025_REBRAND_ENABLED
-              Value:
-                !FindInMap [
-                  FeatureFlagMapping,
-                  !Ref "Environment",
-                  may2025RebrandEnabled
                 ]
             - Name: NODE_ENV
               Value:

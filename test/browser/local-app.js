@@ -2,6 +2,8 @@ import { BeforeAll, AfterAll } from "@cucumber/cucumber";
 import { spawn } from "node:child_process";
 import net from "node:net";
 import path from "node:path";
+import PinoPretty from "pino-pretty";
+import pinoPrettyConfig from "../../pino-pretty.config.cjs";
 
 const repoRoot = path.resolve(import.meta.dirname, "..", "..");
 const MOCK_PORT = 8050;
@@ -13,13 +15,16 @@ process.env.API_BASE_URL = `http://127.0.0.1:${MOCK_PORT}`;
 
 const processes = [];
 
-const start = (command, args, env = {}) => {
+const start = (command, args, env = {}, { prettyLogs = false } = {}) => {
   const child = spawn(command, args, {
     cwd: repoRoot,
     env: { ...process.env, ...env },
-    stdio: "inherit",
+    stdio: ["inherit", prettyLogs ? "pipe" : "inherit", "inherit"],
     detached: true
   });
+  if (prettyLogs) {
+    child.stdout.pipe(PinoPretty(pinoPrettyConfig));
+  }
   processes.push(child);
 };
 
@@ -53,12 +58,15 @@ BeforeAll({ timeout: STARTUP_TIMEOUT_MS }, async function () {
     "--root-dir",
     "test/mocks"
   ]);
-  start("node", ["src/app.js"], {
-    NODE_ENV: "development",
-    MAY_2025_REBRAND_ENABLED: "true",
-    DEVICE_INTELLIGENCE_ENABLED: "true",
-    USE_PINO_LOGGER: "true"
-  });
+  start(
+    "node",
+    ["src/app.js"],
+    {
+      NODE_ENV: "development",
+      DEVICE_INTELLIGENCE_ENABLED: "true"
+    },
+    { prettyLogs: true }
+  );
 
   await Promise.all([waitForPort(MOCK_PORT), waitForPort(APP_PORT)]);
 });

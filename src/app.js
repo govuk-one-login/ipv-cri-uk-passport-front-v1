@@ -1,25 +1,28 @@
 import "express";
 import "express-async-errors";
 import appConfig from "./lib/config.js";
-import commonExpress from "@govuk-one-login/di-ipv-cri-common-express";
-
-import { routerConfig } from "./router.js";
-import { appSetup } from "./app-setup.js";
+import { createApp } from "./app-bootstrap.js";
 
 const { PORT } = appConfig;
-const { setup } = commonExpress.bootstrap;
+const { arch, platform, version } = process;
 
-const { app, router } = appSetup.createApp(setup);
+const banner = String.raw`
+  ________  ____  __   ______  _______
+ / ___/ _ \/  _/ / /  /  _/  |/  / __/
+/ /__/ , _// /  / /___/ // /|_/ / _/
+\___/_/|_/___/ /____/___/_/__/_/___/_  ____  ___  ______
+ / / / / //_/ / _ \\/ _ | / __/ __/ _ \/ __ \/ _ \/_  __/
+/ /_/ / ,<   / ___/ __ |_\ \_\ \/ ___/ /_/ / , _/ / /
+\____/_/|_| /_/  /_/ |_/___/___/_/   \____/_/|_| /_/
 
-app.get("nunjucks").addGlobal("getContext", function () {
-  return {
-    keys: Object.keys(this.ctx),
-    ctx: this.ctx.ctx
-  };
-});
+================ START =======================
+PLATFORM: ${platform}/${arch}
+NODE_ENV: ${process.env.NODE_ENV}, ${version}
+PORT: ${PORT}
+==============================================`;
+console.log(banner);
 
-appSetup.configureApp(app);
-routerConfig.configureRouter(router);
+const { app } = await createApp();
 
 /* Server configuration */
 const server = app.listen(PORT);
@@ -35,26 +38,22 @@ let exitCode = 0;
 const MAX_EXIT_WAIT = 30000;
 process.on("SIGTERM", () => {
   if (serverAlreadyExiting) {
-    // eslint-disable-next-line no-console
     console.log("SIGTERM signal received: Server close already called");
     return;
   }
   serverAlreadyExiting = true;
 
-  // eslint-disable-next-line no-console
   console.log("SIGTERM signal received: closing HTTP server");
 
   // Stop accepting new connections
   server.close((err) => {
     if (err) {
-      // eslint-disable-next-line no-console
       console.log(
         `Error while calling server.close() occurred: ${err.message}`
       );
 
       exitCode = 1;
     } else {
-      // eslint-disable-next-line no-console
       console.log("HTTP server closed");
     }
   });
@@ -63,13 +62,11 @@ process.on("SIGTERM", () => {
   // Give remaining active connections some time to compelte
   // Then exit, this also closes any connection with keep-alive set
   setTimeout(() => {
-    // eslint-disable-next-line no-console
     console.log(`Waiting ${MAX_EXIT_WAIT}ms for before exiting fully`);
 
     // Close any active connections that have not closed (KeepAlives/Idle etc)
     server.closeAllConnections();
 
-    // eslint-disable-next-line no-console
     console.log(`Calling process exit ${exitCode}`);
     process.exit(exitCode);
   }, MAX_EXIT_WAIT);
