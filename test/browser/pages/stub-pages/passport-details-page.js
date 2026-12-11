@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { getPassportTestUserFromMap } from "../../util/TestDataCreator.js";
+import { getPassportTestUserFromMap } from "../../util/test-data-creator.js";
 
 export class PassportDetailsPage {
   constructor(page) {

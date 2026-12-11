@@ -1,4 +1,4 @@
-import PassportSubject from "../model/PassportSubject.js";
+import PassportSubject from "../model/passport-subject.js";
 
 export function getPassportTestUserFromMap(passportSubjectScenario) {
   let primaryPassport = new PassportSubject();

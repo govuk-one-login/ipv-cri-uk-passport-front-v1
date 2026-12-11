@@ -1,5 +1,5 @@
 import { Given } from "@cucumber/cucumber";
-import { RelyingPartyPage } from "../../pages/wiremock_pages/index.js";
+import { RelyingPartyPage } from "../../pages/wiremock-pages/index.js";
 
 Given(/^(.*) has started the Passport Journey$/, async function (name) {
   this.user = this.allUsers[name];

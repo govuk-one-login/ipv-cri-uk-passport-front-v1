@@ -1,6 +1,6 @@
 import { Then } from "@cucumber/cucumber";
 import { expect } from "chai";
-import { ErrorPage } from "../../pages/wiremock_pages/index.js";
+import { ErrorPage } from "../../pages/wiremock-pages/index.js";
 import { AxeBuilder } from "@axe-core/playwright";
 
 Then("they should see an error page", async function () {

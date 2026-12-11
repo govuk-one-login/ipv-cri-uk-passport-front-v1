@@ -6,7 +6,7 @@ import {
   IpvCoreStubUserEditPage,
   PassportDetailsPage,
   IpvCoreStubVerifyVcPage
-} from "../../pages/stub_pages/index.js";
+} from "../../pages/stub-pages/index.js";
 import { ConfigurationReader } from "../../support/configuration-reader.js";
 
 Given("I navigate to the IPV Core Stub", async function () {

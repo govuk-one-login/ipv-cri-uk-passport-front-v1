@@ -12,15 +12,15 @@ const PROGRESS = "progress";
 
 const commonSupport = ["./test/browser/support/**/*.js"];
 const commonWiremockSteps = [
-  "./test/browser/step_definitions/wiremock_steps/**/*.js"
+  "./test/browser/step-definitions/wiremock-steps/**/*.js"
 ];
-const commonStubSteps = ["./test/browser/step_definitions/stub_steps/**/*.js"];
+const commonStubSteps = ["./test/browser/step-definitions/stub-steps/**/*.js"];
 
 const makeReportPath = (name) =>
   path.relative(process.cwd(), path.join(repoRoot, "reports", name));
 
 export const core_stub = {
-  paths: ["./test/browser/features/stub_features/**/*.feature"],
+  paths: ["./test/browser/features/stub-features/**/*.feature"],
   import: ["./test/browser/support/setup.js", ...commonStubSteps],
   format: [
     PROGRESS,
@@ -31,7 +31,7 @@ export const core_stub = {
 };
 
 export const wiremock_tests = {
-  paths: ["./test/browser/features/wiremock_features/**/*.feature"],
+  paths: ["./test/browser/features/wiremock-features/**/*.feature"],
   import: [
     ...commonSupport,
     ...commonWiremockSteps,
@@ -47,8 +47,8 @@ export const wiremock_tests = {
 
 export default {
   paths: [
-    "./test/browser/features/wiremock_features/**/*.feature",
-    "./test/browser/features/stub_features/**/*.feature"
+    "./test/browser/features/wiremock-features/**/*.feature",
+    "./test/browser/features/stub-features/**/*.feature"
   ],
   import: [...commonSupport, ...commonWiremockSteps, ...commonStubSteps],
   format: [

@@ -1,6 +1,6 @@
 import { expect } from "chai";
 import moment from "moment";
-import { getPassportTestUserFromMap } from "../../util/TestDataCreator.js";
+import { getPassportTestUserFromMap } from "../../util/test-data-creator.js";
 
 export class PassportPage {
   constructor(page) {

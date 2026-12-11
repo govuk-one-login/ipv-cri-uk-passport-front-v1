@@ -1,6 +1,6 @@
 import { Given, When, Then } from "@cucumber/cucumber";
 import { expect } from "chai";
-import { PassportPage } from "../../pages/wiremock_pages/index.js";
+import { PassportPage } from "../../pages/wiremock-pages/index.js";
 import { AxeBuilder } from "@axe-core/playwright";
 
 Then(/^I can see CTA {string}$/, async function () {});
