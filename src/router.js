@@ -1,31 +1,33 @@
-const commonExpress = require("@govuk-one-login/di-ipv-cri-common-express");
+import commonExpress from "@govuk-one-login/di-ipv-cri-common-express";
+import { frontendUiMiddlewareIdentityBypass } from "@govuk-one-login/frontend-ui";
+import wizard from "hmpo-form-wizard";
+import { steps } from "./app/passport/steps.js";
+import { fields } from "./app/passport/fields.js";
+
 const { getGTM, getDeviceIntelligence } = commonExpress.lib.locals;
 const setScenarioHeaders = commonExpress.lib.scenarioHeaders;
 const { customFetchMiddleware } = commonExpress.lib.customFetch;
 
-const steps = require("./app/passport/steps");
-const fields = require("./app/passport/fields");
-const frontendUi = require("@govuk-one-login/frontend-ui");
-const wizard = require("hmpo-form-wizard");
+export const routerConfig = {
+  configureRouter: (router) => {
+    router.use(getGTM);
+    router.use(frontendUiMiddlewareIdentityBypass);
+    router.use(getDeviceIntelligence);
+    router.use(setScenarioHeaders);
+    router.use(customFetchMiddleware);
 
-const init = (router) => {
-  router.use(getGTM);
-  router.use(frontendUi.frontendUiMiddlewareIdentityBypass);
-  router.use(getDeviceIntelligence);
-  router.use(setScenarioHeaders);
-  router.use(customFetchMiddleware);
+    router.use("/oauth2", commonExpress.routes.oauth2);
 
-  router.use("/oauth2", commonExpress.routes.oauth2);
+    const wizardOptions = {
+      name: "cri-uk-passport-front",
+      journeyName: "passport",
+      templatePath: "passport"
+    };
 
-  const wizardOptions = {
-    name: "cri-uk-passport-front",
-    journeyName: "passport",
-    templatePath: "passport"
-  };
+    router.use(wizard(steps, fields, wizardOptions));
 
-  router.use(wizard(steps, fields, wizardOptions));
+    router.use(commonExpress.lib.errorHandling.redirectAsErrorToCallback);
 
-  router.use(commonExpress.lib.errorHandling.redirectAsErrorToCallback);
+    return router;
+  }
 };
-
-module.exports = { init };

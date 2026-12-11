@@ -139,4 +139,4 @@ PassportSubject.prototype.fill = function (newFields) {
   }
 };
 
-module.exports = PassportSubject;
+export default PassportSubject;

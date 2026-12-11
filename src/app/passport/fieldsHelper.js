@@ -1,6 +1,6 @@
-const { validators } = require("hmpo-form-wizard/lib/validation");
+import { validators } from "hmpo-form-wizard/lib/validation/index.js";
 
-module.exports = {
+export const fieldsHelper = {
   firstNameMiddleNameLengthValidator(
     _value,
     length,

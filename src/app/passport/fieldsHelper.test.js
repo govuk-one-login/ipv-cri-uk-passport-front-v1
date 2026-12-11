@@ -1,8 +1,8 @@
-const fields = require("./fieldsHelper");
+import { fieldsHelper } from "./fieldsHelper.js";
 
 describe("firstName, middleNames, surname, passportNumber validation fields test", () => {
   it("should be false when first and middle name combined greater than 30 characters", () => {
-    const validator = fields.firstNameMiddleNameLengthValidator.bind({
+    const validator = fieldsHelper.firstNameMiddleNameLengthValidator.bind({
       values: {
         firstName: "jjjjjjjjjjjjjjjjjjjjj",
         middleNames: "jjjjjjjjjj"
@@ -13,7 +13,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be true when first and middle name combined less than 30 characters", () => {
-    const validator = fields.firstNameMiddleNameLengthValidator.bind({
+    const validator = fieldsHelper.firstNameMiddleNameLengthValidator.bind({
       values: {
         firstName: "jjjjjjjjjjjj",
         middleNames: "jjjjjjjjjj"
@@ -24,7 +24,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be false when firstname is only entered and is over 30 characters", () => {
-    const validator = fields.firstNameMiddleNameLengthValidator.bind({
+    const validator = fieldsHelper.firstNameMiddleNameLengthValidator.bind({
       values: {
         firstName: "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"
       }
@@ -34,7 +34,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be true when firstName is null but middleNames is valid", () => {
-    const validator = fields.firstNameMiddleNameLengthValidator.bind({
+    const validator = fieldsHelper.firstNameMiddleNameLengthValidator.bind({
       values: {
         firstName: "",
         middleNames: "jjjj"
@@ -45,7 +45,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be true when middleNames is null but firstName is valid", () => {
-    const validator = fields.firstNameMiddleNameLengthValidator.bind({
+    const validator = fieldsHelper.firstNameMiddleNameLengthValidator.bind({
       values: {
         firstName: "jjjj",
         middleNames: ""
@@ -56,7 +56,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be false when combined name is 0 characters", () => {
-    const validator = fields.firstNameMiddleNameLengthValidator.bind({
+    const validator = fieldsHelper.firstNameMiddleNameLengthValidator.bind({
       values: {
         firstName: "",
         middleNames: ""
@@ -67,7 +67,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be true when first and middle name combined is 28 characters", () => {
-    const validator = fields.firstNameMiddleNameLengthValidator.bind({
+    const validator = fieldsHelper.firstNameMiddleNameLengthValidator.bind({
       values: {
         firstName: "jjjjjjjjjjjjjjjjjjj",
         middleNames: "jjjjjjjjj"
@@ -78,7 +78,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be true when first and middle name plus extra character combined is 29 characters", () => {
-    const validator = fields.firstNameMiddleNameLengthValidator.bind({
+    const validator = fieldsHelper.firstNameMiddleNameLengthValidator.bind({
       values: {
         firstName: "jjjjjjjjjjjjjjjjjjjj",
         middleNames: "jjjjjjjjj"
@@ -89,7 +89,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be false when first and middle name combined is 30 characters", () => {
-    const validator = fields.firstNameMiddleNameLengthValidator.bind({
+    const validator = fieldsHelper.firstNameMiddleNameLengthValidator.bind({
       values: {
         firstName: "jjjjjjjjjjjjjjjjjjjj",
         middleNames: "jjjjjjjjjj"
@@ -100,7 +100,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be true when first name is 30 characters and middle names is null", () => {
-    const validator = fields.firstNameMiddleNameLengthValidator.bind({
+    const validator = fieldsHelper.firstNameMiddleNameLengthValidator.bind({
       values: {
         firstName: "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
         middleNames: ""
@@ -111,7 +111,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be false when passportNumber is only entered and is under 9 digits", () => {
-    const validator = fields.passportLengthValidator.bind({
+    const validator = fieldsHelper.passportLengthValidator.bind({
       values: {
         passportNumber: "12345678"
       }
@@ -121,7 +121,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be false when passportNumber is only entered and is over 9 digits", () => {
-    const validator = fields.passportLengthValidator.bind({
+    const validator = fieldsHelper.passportLengthValidator.bind({
       values: {
         passportNumber: "1234567890"
       }
@@ -131,7 +131,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be true when passportNumber is only entered and is exactly 9 digits", () => {
-    const validator = fields.passportLengthValidator.bind({
+    const validator = fieldsHelper.passportLengthValidator.bind({
       values: {
         passportNumber: "123456789"
       }
@@ -141,7 +141,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be false when passportNumber undefined", () => {
-    const validator = fields.passportLengthValidator.bind({
+    const validator = fieldsHelper.passportLengthValidator.bind({
       values: {
         firstName: "undefinedPassportNumber"
       }
@@ -151,7 +151,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be false when surname is only entered and is over 30 characters", () => {
-    const validator = fields.surnameLengthValidator.bind({
+    const validator = fieldsHelper.surnameLengthValidator.bind({
       values: {
         surname: "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"
       }
@@ -161,7 +161,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be true when surname is only entered and is under 30 characters", () => {
-    const validator = fields.surnameLengthValidator.bind({
+    const validator = fieldsHelper.surnameLengthValidator.bind({
       values: {
         surname: "jjjjjjjjjjjjjjjjj"
       }
@@ -171,7 +171,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be true when surname is only entered and is 30 characters", () => {
-    const validator = fields.surnameLengthValidator.bind({
+    const validator = fieldsHelper.surnameLengthValidator.bind({
       values: {
         surname: "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"
       }
@@ -181,7 +181,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
   });
 
   it("should be false when surname is undefined", () => {
-    const validator = fields.surnameLengthValidator.bind({
+    const validator = fieldsHelper.surnameLengthValidator.bind({
       values: {
         firstName: "undefinedSurname"
       }
@@ -192,7 +192,7 @@ describe("firstName, middleNames, surname, passportNumber validation fields test
 });
 describe("expiryDate validation fields test", () => {
   it("should be true when expiryDate is 1 Year in the future", () => {
-    const validator = fields.expiryDateValidator.bind({
+    const validator = fieldsHelper.expiryDateValidator.bind({
       values: {
         expiryDate: new Date(
           new Date().getFullYear() + 1,
@@ -206,7 +206,7 @@ describe("expiryDate validation fields test", () => {
   });
 
   it("should be true when expiryDate is 1 month in the future", () => {
-    const validator = fields.expiryDateValidator.bind({
+    const validator = fieldsHelper.expiryDateValidator.bind({
       values: {
         expiryDate: new Date(
           new Date().getFullYear(),
@@ -220,7 +220,7 @@ describe("expiryDate validation fields test", () => {
   });
 
   it("should be true when expiryDate is today", () => {
-    const validator = fields.expiryDateValidator.bind({
+    const validator = fieldsHelper.expiryDateValidator.bind({
       values: {
         expiryDate: new Date(
           new Date().getFullYear(),
@@ -234,7 +234,7 @@ describe("expiryDate validation fields test", () => {
   });
 
   it("should be true when expiryDate is 17 months in the past", () => {
-    const validator = fields.expiryDateValidator.bind({
+    const validator = fieldsHelper.expiryDateValidator.bind({
       values: {
         expiryDate: new Date(
           new Date().getFullYear(),
@@ -248,7 +248,7 @@ describe("expiryDate validation fields test", () => {
   });
 
   it("should be true when expiryDate is 18 months in the past", () => {
-    const validator = fields.expiryDateValidator.bind({
+    const validator = fieldsHelper.expiryDateValidator.bind({
       values: {
         expiryDate: new Date(
           new Date().getFullYear(),
@@ -262,7 +262,7 @@ describe("expiryDate validation fields test", () => {
   });
 
   it("should be false when expiryDate is 19 months in the past", () => {
-    const validator = fields.expiryDateValidator.bind({
+    const validator = fieldsHelper.expiryDateValidator.bind({
       values: {
         expiryDate: new Date(
           new Date().getFullYear(),
@@ -276,7 +276,7 @@ describe("expiryDate validation fields test", () => {
   });
 
   it("should be false when expiryDate is 20 months in the past", () => {
-    const validator = fields.expiryDateValidator.bind({
+    const validator = fieldsHelper.expiryDateValidator.bind({
       values: {
         expiryDate: new Date(
           new Date().getFullYear(),
@@ -290,7 +290,7 @@ describe("expiryDate validation fields test", () => {
   });
 
   it("should be false when expiryDate is 2 Years in the past", () => {
-    const validator = fields.expiryDateValidator.bind({
+    const validator = fieldsHelper.expiryDateValidator.bind({
       values: {
         expiryDate: new Date(
           new Date().getFullYear() - 2,

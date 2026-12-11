@@ -1,10 +1,7 @@
-const { Given, When, Then } = require("@cucumber/cucumber");
-
-const { PassportPage } = require("../../pages/wiremock_pages");
-
-const { expect } = require("chai");
-
-const { AxeBuilder } = require("@axe-core/playwright");
+import { Given, When, Then } from "@cucumber/cucumber";
+import { expect } from "chai";
+import { PassportPage } from "../../pages/wiremock-pages/index.js";
+import { AxeBuilder } from "@axe-core/playwright";
 
 Then(/^I can see CTA {string}$/, async function () {});
 

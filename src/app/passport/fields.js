@@ -1,7 +1,11 @@
-const { firstNameMiddleNameLengthValidator } = require("./fieldsHelper");
-const { passportLengthValidator } = require("./fieldsHelper");
-const { expiryDateValidator } = require("./fieldsHelper");
-const { surnameLengthValidator } = require("./fieldsHelper");
+import { fieldsHelper } from "./fieldsHelper.js";
+
+const {
+  firstNameMiddleNameLengthValidator,
+  surnameLengthValidator,
+  passportLengthValidator,
+  expiryDateValidator
+} = fieldsHelper;
 
 const firstNameMiddleNameLengthValidatorObj = {
   fn: firstNameMiddleNameLengthValidator,
@@ -23,10 +27,11 @@ const surnameLengthValidatorObj = {
   arguments: [30, "surname"]
 };
 
-module.exports = {
-  firstNameMiddleNameLengthValidator: firstNameMiddleNameLengthValidator,
-  surnameLengthValidator: surnameLengthValidator,
-  passportLengthValidator: passportLengthValidator,
+export const fields = {
+  firstNameMiddleNameLengthValidator:
+    fieldsHelper.firstNameMiddleNameLengthValidator,
+  surnameLengthValidator: fieldsHelper.surnameLengthValidator,
+  passportLengthValidator: fieldsHelper.passportLengthValidator,
   passportNumber: {
     type: "text",
     journeyKey: "passportNumber",

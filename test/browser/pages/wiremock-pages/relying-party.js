@@ -1,4 +1,4 @@
-module.exports = class PlaywrightDevPage {
+export class RelyingPartyPage {
   /**
    * @param {import('@playwright/test').Page} page
    */
@@ -45,4 +45,4 @@ module.exports = class PlaywrightDevPage {
       searchParams.get("error_description") === "general error"
     );
   }
-};
+}

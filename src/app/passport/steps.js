@@ -1,8 +1,8 @@
-const details = require("./controllers/details");
-const root = require("./controllers/root");
-const validate = require("./controllers/validate");
+import { PassportDetailsController as details } from "./controllers/details.js";
+import { RootController as root } from "./controllers/root.js";
+import { ValidateController as validate } from "./controllers/validate.js";
 
-module.exports = {
+export const steps = {
   "/": {
     resetJourney: true,
     entryPoint: true,
