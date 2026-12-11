@@ -1,4 +1,4 @@
-{% extends "base-page.njk" %}
+{% extends "frontend-ui/build/components/bases/identity/identity-base-page.njk" %}
 {% set hmpoPageKey = "error" %}
 
 {% set isPageDataSensitive = false %}
@@ -14,8 +14,8 @@
         {{ translate(hmpoPageKey+'.title', { default: [] }) | safe }}
     </h1>
 
-    {% from "hmpo-html/macro.njk" import hmpoHtml %}
-    {{ hmpoHtml(translate(hmpoPageKey + ".content", { default: [] })) }}
+    {% from "frontend-ui/build/components/html/macro.njk" import html %}
+    {{ html(translate(hmpoPageKey + ".content", { default: [] })) }}
 {% endblock %}
 
 {% block scripts %}

@@ -5,7 +5,7 @@ export class PassportDetailsPage {
   constructor(page) {
     this.page = page;
     this.checkYourDetailsContinueButton = page.locator(
-      'xpath=//*[@id="submitButton"]'
+      'xpath=//*[@id="continue"]'
     );
     this.passportNumber = page.locator('xpath=//*[@id="passportNumber"]');
     this.lastName = page.locator('xpath=//*[@id="surname"]');
