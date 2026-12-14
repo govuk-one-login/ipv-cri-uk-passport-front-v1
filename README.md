@@ -15,13 +15,11 @@ This repo has a `CODEOWNERS` file in the root and is configured to require PRs t
 
 - `API_BASE_URL` - URL to the cri-passport-back api.
 - `PORT` - Default port to run webserver on.
+- `LOG_LEVEL` - Log level for all loggers, including Common Express, defaulted to `info`
+- `LOG_LEVEL_DEBUG_NAME_OVERRIDES` - Comma-separated logger name prefixes to log at `debug`, e.g. `di-ipv-cri-uk-passport-front-v1` to debug only this app's logs (`LOG_LEVEL_TRACE_NAME_OVERRIDES` does the same for `trace`)
 - `GOOGLE_ANALYTICS_4_GTM_CONTAINER_ID` - Container ID for GA4 tracking.
-- `UNIVERSAL_ANALYTICS_GTM_CONTAINER_ID` - Container ID for UA tracking.
 - `GA4_ENABLED` - BOOLEAN
-- `UA_ENABLED` - BOOLEAN
-- `LANGUAGE_TOGGLE_DISABLED` - Feature flag to disable Language Toggle, defaulted to `true`
-- `MAY_2025_REBRAND_ENABLED` - Feature flag to enable the May 2025 GOV.UK branding change, defaults to `false`
-- `USE_PINO_LOGGER` - Feature flag to enable Pino logger (replaces HMPO Logger), defaults to `false`
+- `LANGUAGE_TOGGLE_DISABLED` - Feature flag to disable Language Toggle, defaulted to `"false"`
 
 ## Local Testing
 

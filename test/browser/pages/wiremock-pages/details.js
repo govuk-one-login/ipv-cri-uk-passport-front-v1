@@ -108,7 +108,7 @@ export class PassportPage {
       'xpath=//*[@id="dateOfBirth-error"]'
     );
 
-    this.Continue = this.page.locator('xpath=//*[@id="submitButton"]');
+    this.Continue = this.page.locator('xpath=//*[@id="continue"]');
 
     // Content Fields
 

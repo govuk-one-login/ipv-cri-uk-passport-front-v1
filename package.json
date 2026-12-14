@@ -10,14 +10,14 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env src/app.js",
-    "dev": "LOG_LEVEL=debug nodemon --exec \"node --env-file-if-exists=.env\" src/app.js",
-    "build": "npm run build-sass && npm run build-js && npm run copy-assets",
+    "dev": "NODE_ENV=development nodemon --exec \"node --env-file-if-exists=.env\" src/app.js | pino-pretty",
+    "build": "npm run build-sass && npm run build-js",
     "build-sass": "rm -rf dist/public/stylesheets/application.css && sass --no-source-map src/assets/scss/application.scss dist/public/stylesheets/application.css --style compressed",
-    "copy-assets": "mkdir -p dist/public/scripts && mkdir -p dist/public/images && mkdir -p dist/locales && cp -R src/locales/* dist/locales && cp -R src/assets/javascripts/*.js dist/public/scripts && cp -R src/assets/images/* dist/public/images",
-    "build-js": "npm run build-js:analytics && npm run build-js:all && npm run build-js:device-intelligence",
-    "build-js:analytics": "mkdir -p dist/public/javascripts; uglifyjs node_modules/@govuk-one-login/frontend-analytics/lib/analytics.js -o dist/public/javascripts/analytics.js",
-    "build-js:device-intelligence": "mkdir -p dist/public/javascripts; uglifyjs node_modules/@govuk-one-login/frontend-device-intelligence/build/esm/index.js -o dist/public/javascripts/deviceIntelligence.js",
-    "build-js:all": "mkdir -p dist/public/javascripts; uglifyjs node_modules/govuk-frontend/dist/govuk/all.bundle.js node_modules/hmpo-components/all.js --beautify -o dist/public/javascripts/all.js",
+    "build-js": "mkdir -p dist/public/javascripts && npm run build-js:govuk-frontend && npm run build-js:analytics && npm run build-js:device-intelligence && npm run build-js:frontend-ui",
+    "build-js:govuk-frontend": "uglifyjs node_modules/govuk-frontend/dist/govuk/all.bundle.js --beautify -o dist/public/javascripts/all.js",
+    "build-js:analytics": "uglifyjs node_modules/@govuk-one-login/frontend-analytics/lib/analytics.js -o dist/public/javascripts/analytics.js",
+    "build-js:device-intelligence": "uglifyjs node_modules/@govuk-one-login/frontend-device-intelligence/build/esm/index.js -o dist/public/javascripts/deviceIntelligence.js",
+    "build-js:frontend-ui": "uglifyjs node_modules/@govuk-one-login/frontend-ui/build/esm/frontend/index.js -o dist/public/javascripts/frontend-ui.js",
     "test": "npm run test:unit && npm run test:infra",
     "test:unit": "c8 --reporter=lcov --reporter=text-summary mocha",
     "test:infra": "mocha --config test/infra/.mocharc.yml",
@@ -53,10 +53,12 @@
     "eslint": "10.14.0",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-prettier": "5.5.7",
+    "esmock": "3.0.0",
     "globals": "17.6.0",
     "js-yaml": "4.3.2",
-    "mocha": "11.8.0",
+    "mocha": "12.0.3",
     "nodemon": "3.1.14",
+    "pino-pretty": "13.2.0",
     "playwright-core": "1.61.0",
     "prettier": "3.8.4",
     "sass": "1.101.0",
@@ -67,7 +69,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "3.1168.0",
-    "@govuk-one-login/di-ipv-cri-common-express": "18.0.0",
+    "@govuk-one-login/di-ipv-cri-common-express": "19.1.0",
     "@govuk-one-login/frontend-analytics": "4.2.0",
     "@govuk-one-login/frontend-device-intelligence": "1.1.0",
     "@govuk-one-login/frontend-passthrough-headers": "1.3.2",
@@ -78,7 +80,6 @@
     "express-async-errors": "3.1.1",
     "express-session": "1.18.2",
     "govuk-frontend": "5.14.0",
-    "hmpo-components": "8.0.6",
     "hmpo-form-wizard": "12.0.6",
     "moment": "2.31.0",
     "nunjucks": "3.2.4"
@@ -88,11 +89,8 @@
     "qs": "6.16.0",
     "uuid": "11.1.1",
     "mocha": {
-      "serialize-javascript": "7.0.5",
+      "serialize-javascript": "7.1.3",
       "diff": "8.0.3"
-    },
-    "@govuk-one-login/frontend-ui": {
-      "hmpo-components": "8.0.6"
     },
     "hmpo-form-wizard": {
       "hmpo-model": {

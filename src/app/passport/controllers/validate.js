@@ -1,7 +1,7 @@
 import Controller from "hmpo-form-wizard/lib/controller/index.js";
 import appConfig from "../../../lib/config.js";
 import { createPersonalDataHeaders } from "@govuk-one-login/frontend-passthrough-headers";
-import LOGGER from "../../../utils/logger.js";
+import LOGGER, { logError } from "../../../utils/logger.js";
 
 const {
   API: {
@@ -38,7 +38,7 @@ export class ValidateController extends Controller {
         method: "POST",
         jsonBody: attributes,
         headers,
-        timeoutMs: 30_000
+        timeoutMs: 30_000 // keep this shorter than the progress button timeout (see views/passport/details.html)
       });
       const body = await checkPassportResponse.json();
 
@@ -53,7 +53,7 @@ export class ValidateController extends Controller {
 
       callback();
     } catch (err) {
-      LOGGER.logError(req, err, { messagePrefix: "validate" });
+      logError(req, err, { message: "validate: request failed" });
       callback(err);
     }
   }
