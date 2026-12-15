@@ -17,19 +17,8 @@
               "name": "secret scanning"
             }
           ],
-          "file": ".github/workflows/checks.yml",
+          "file": ".github/workflows/pr-check.yml",
           "path": "$.jobs.pre-commit"
-        },
-        {
-          "phase": "pre-merge",
-          "provider": "GitHub",
-          "checks": [
-            {
-              "name": "code style and linting"
-            }
-          ],
-          "file": ".github/workflows/checks.yml",
-          "path": "$.jobs.run-premerge-checks.steps[?@.name=='Run lint']"
         },
         {
           "phase": "pre-merge",
@@ -43,19 +32,8 @@
               "name": "unit test coverage"
             }
           ],
-          "file": ".github/workflows/checks.yml",
-          "path": "$.jobs.run-premerge-checks.steps[?@.name=='Run test and write coverage']"
-        },
-        {
-          "phase": "pre-merge",
-          "provider": "GitHub",
-          "checks": [
-            {
-              "name": "code style and linting"
-            }
-          ],
-          "file": ".github/workflows/checks.yml",
-          "path": "$.jobs.run-premerge-checks.steps[?@.name=='Run CloudFormation tests']"
+          "file": ".github/workflows/pr-check.yml",
+          "path": "$.jobs.tests"
         },
         {
           "phase": "pre-merge",
@@ -66,11 +44,12 @@
             },
             {
               "name": "integration",
+              "scope": "component",
               "purpose": ["regression"]
             }
           ],
-          "file": ".github/workflows/checks.yml",
-          "path": "$.jobs.run-premerge-checks.steps[?@.name=='Run browser tests']"
+          "file": ".github/workflows/pr-check.yml",
+          "path": "$.jobs.browser-tests.steps[?@.name=='Browser tests']"
         },
         {
           "phase": "pre-merge",
@@ -80,36 +59,25 @@
               "name": "code quality"
             },
             {
-              "name": "vulnerability detection"
-            }
-          ],
-          "file": ".github/workflows/checks.yml",
-          "path": "$.jobs.run-premerge-checks.steps[?@.name=='Run sonarcloud scan']"
-        },
-        {
-          "phase": "pre-merge",
-          "provider": "GitHub",
-          "checks": [
-            {
-              "name": "code quality"
+              "name": "unit test coverage"
             },
             {
               "name": "vulnerability detection"
             }
           ],
-          "file": ".github/workflows/codeql.yml",
-          "path": "$.jobs.analyze"
+          "file": ".github/workflows/scan-repo.yml",
+          "path": "$.jobs.sonar"
         },
         {
           "phase": "pre-merge",
           "provider": "GitHub",
           "checks": [
             {
-              "name": "code style and linting"
+              "name": "vulnerability detection"
             }
           ],
-          "file": ".github/workflows/i18n.yml",
-          "path": "$.jobs.check-i18n"
+          "file": ".github/workflows/scan-repo.yml",
+          "path": "$.jobs.codeql"
         }
       ]
     }
