@@ -79,6 +79,51 @@
           "file": ".github/workflows/scan-repo.yml",
           "path": "$.jobs.codeql"
         }
+      ],
+      "outOfBand": [
+        {
+          "phase": "production",
+          "provider": "GitHub",
+          "checks": [
+            {
+              "name": "unit",
+              "purpose": ["regression"]
+            },
+            {
+              "name": "unit test coverage"
+            }
+          ],
+          "file": ".github/workflows/scan-repo.yml",
+          "path": "$.jobs.coverage"
+        },
+        {
+          "phase": "production",
+          "provider": "GitHub",
+          "checks": [
+            {
+              "name": "code quality"
+            },
+            {
+              "name": "unit test coverage"
+            },
+            {
+              "name": "vulnerability detection"
+            }
+          ],
+          "file": ".github/workflows/scan-repo.yml",
+          "path": "$.jobs.sonar"
+        },
+        {
+          "phase": "production",
+          "provider": "GitHub",
+          "checks": [
+            {
+              "name": "vulnerability detection"
+            }
+          ],
+          "file": ".github/workflows/scan-repo.yml",
+          "path": "$.jobs.codeql"
+        }
       ]
     }
   ]
