@@ -68,7 +68,7 @@
     "wiremock": "3.13.2"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "3.1168.0",
+    "@aws-sdk/client-dynamodb": "3.1193.0",
     "@govuk-one-login/di-ipv-cri-common-express": "19.1.0",
     "@govuk-one-login/frontend-analytics": "4.2.0",
     "@govuk-one-login/frontend-device-intelligence": "1.1.0",
